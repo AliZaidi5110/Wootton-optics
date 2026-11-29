@@ -1,0 +1,41 @@
+{
+  "name": "Wootton Opticians & Hearing Care",
+  "short_name": "Wootton",
+  "description": "Independent eye care and hearing care in Northampton since 2003. NHS & private eye tests, free hearing consultations, ear wax removal and hearing aids.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0a1f35",
+  "lang": "en-GB",
+  "categories": ["health", "medical"],
+  "icons": [
+    {
+      "src": "/wootton-clinic.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/wootton-clinic.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Book Appointment",
+      "short_name": "Book",
+      "description": "Book an eye or hearing appointment",
+      "url": "/appointments",
+      "icons": [{ "src": "/wootton-clinic.jpg", "sizes": "96x96" }]
+    },
+    {
+      "name": "Free Hearing Test",
+      "short_name": "Hearing",
+      "description": "Book a free hearing consultation",
+      "url": "/free-hearing-test-northampton",
+      "icons": [{ "src": "/wootton-clinic.jpg", "sizes": "96x96" }]
+    }
+  ]
+}

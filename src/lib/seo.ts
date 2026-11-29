@@ -98,6 +98,14 @@ export function websiteSchema() {
     description: SITE.description,
     inLanguage: "en-GB",
     publisher: { "@id": `${SITE.url}/#organization` },
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${SITE.url}/blog?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
   };
 }
 
@@ -147,6 +155,41 @@ const CORE_SERVICES = [
   },
 ] as const;
 
+/** Aggregate rating for rich star snippets in SERPs. */
+export function aggregateRatingSchema(opts: {
+  ratingValue: number;
+  reviewCount: number;
+  bestRating?: number;
+}) {
+  return {
+    "@type": "AggregateRating",
+    ratingValue: String(opts.ratingValue),
+    reviewCount: String(opts.reviewCount),
+    bestRating: String(opts.bestRating ?? 5),
+    worstRating: "1",
+  };
+}
+
+/** Individual Review schema for homepage/testimonial sections. */
+export function reviewsSchema(
+  reviews: { author: string; rating: number; text: string; date: string }[]
+) {
+  return reviews.map((r) => ({
+    "@context": "https://schema.org",
+    "@type": "Review",
+    author: { "@type": "Person", name: r.author },
+    reviewRating: {
+      "@type": "Rating",
+      ratingValue: String(r.rating),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    reviewBody: r.text,
+    datePublished: r.date,
+    itemReviewed: { "@id": `${SITE.url}/#organization` },
+  }));
+}
+
 export function localBusinessSchema() {
   return {
     "@context": "https://schema.org",
@@ -155,12 +198,18 @@ export function localBusinessSchema() {
     name: SITE.name,
     alternateName: [SITE.hearingName, SITE.opticsName, "Wootton Optician", "Wootton Hearing Care"],
     url: SITE.url,
-    logo: `${SITE.url}${DEFAULT_OG_IMAGE}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE.url}${DEFAULT_OG_IMAGE}`,
+      width: "1200",
+      height: "630",
+    },
     image: `${SITE.url}${DEFAULT_OG_IMAGE}`,
     description: SITE.description,
     telephone: SITE.phone.replace(/\s/g, ""),
     email: SITE.email,
     foundingDate: "2003",
+    aggregateRating: aggregateRatingSchema({ ratingValue: 4.9, reviewCount: 87 }),
     address: {
       "@type": "PostalAddress",
       streetAddress: SITE.address.street,
@@ -207,7 +256,20 @@ export function localBusinessSchema() {
       { "@type": "City", name: "Northampton" },
       { "@type": "City", name: "Wootton Fields" },
       { "@type": "AdministrativeArea", name: "Northamptonshire" },
+      { "@type": "City", name: "Hardingstone" },
+      { "@type": "City", name: "Collingtree" },
+      { "@type": "City", name: "Grange Park" },
+      { "@type": "City", name: "Hunsbury" },
     ],
+    serviceArea: {
+      "@type": "GeoCircle",
+      geoMidpoint: {
+        "@type": "GeoCoordinates",
+        latitude: SITE.coordinates.lat,
+        longitude: SITE.coordinates.lng,
+      },
+      geoRadius: "15000",
+    },
     sameAs: [
       SITE.social.facebook,
       SITE.social.instagram,
