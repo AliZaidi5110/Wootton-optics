@@ -19,7 +19,7 @@ type ArticleHeroProps = {
   datePublished: string;
   dateModified: string;
   readTime?: number;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; position?: string };
 };
 
 export function ArticleHero({
@@ -86,7 +86,7 @@ export function ArticleHero({
             fill
             preload
             sizes="(min-width: 1024px) 500px, 100vw"
-            className="object-cover"
+            className={`object-cover ${image.position ?? ""}`}
           />
         </div>
       </div>
@@ -98,9 +98,15 @@ export function ArticleHero({
 export function ArticleSidebar({
   sections,
   bookingHref,
+  cardTitle = "Ear wax removal",
+  cardText = "£35 per ear · £70 for both ears",
+  buttonLabel = "Book ear wax removal",
 }: {
   sections: { id: string; heading: string }[];
   bookingHref: string;
+  cardTitle?: string;
+  cardText?: string;
+  buttonLabel?: string;
 }) {
   const telHref = `tel:${SITE.phone.replace(/\s/g, "")}`;
 
@@ -124,12 +130,12 @@ export function ArticleSidebar({
         </nav>
 
         <div className="rounded-2xl border border-primary/30 bg-white p-6 shadow-lg">
-          <div className="font-heading text-2xl font-bold text-navy">Ear wax removal</div>
-          <p className="mt-1 text-navy/85">£35 per ear · £70 for both ears</p>
+          <div className="font-heading text-2xl font-bold text-navy">{cardTitle}</div>
+          <p className="mt-1 text-navy/85">{cardText}</p>
           <div className="mt-4 flex flex-col gap-3">
             <Button href={bookingHref} className="w-full">
               <CalendarCheck className="h-5 w-5" aria-hidden="true" />
-              Book ear wax removal
+              {buttonLabel}
             </Button>
             <Button href={telHref} variant="outline" className="w-full">
               <Phone className="h-5 w-5" aria-hidden="true" />
@@ -233,9 +239,9 @@ export function RelatedArticles({ slug }: { slug: string }) {
         <h2 className="mb-10 text-center font-heading text-2xl font-bold text-navy sm:text-3xl">
           Related articles
         </h2>
-        <ul className="flex flex-wrap justify-center gap-8">
+        <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
           {related.map((post) => (
-            <li key={post.slug} className="flex w-full max-w-md">
+            <li key={post.slug} className="flex">
               <PostCard post={post} />
             </li>
           ))}
