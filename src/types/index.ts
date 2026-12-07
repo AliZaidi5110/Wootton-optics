@@ -8,7 +8,7 @@ export interface BlogPost {
   datePublished: string;
   dateModified: string;
   readTime: number;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; position?: string };
 }
 
 export interface Service {

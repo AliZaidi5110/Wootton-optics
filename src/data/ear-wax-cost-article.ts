@@ -2,7 +2,7 @@
  * Blog article copy — "Ear Wax Removal Cost Northampton: £35 per Ear | Wootton.docx".
  * Inline links use the form [label](/path) and are rendered by <RichText />.
  * The document's "fact check note" is internal and deliberately not published.
- * Its links to retired blog articles point at the matching service pages instead.
+ * Links to retired blog articles point at the matching service pages instead.
  */
 
 const bookingHref = "/appointments?service=hearing-test";
@@ -140,7 +140,7 @@ export const earWaxCostArticle = {
 
   stillMuffled: {
     heading: "Ears clear but still not hearing well?",
-    text: "If your ears are clear but speech still sounds muffled, you may want a hearing check. Our [free hearing test in Northampton](/free-hearing-test-northampton) is available for adults aged 19 and over, and you can read [what to expect at your free hearing consultation](/free-hearing-test-northampton). See all of our [hearing care services](/hearing).",
+    text: "If your ears are clear but speech still sounds muffled, you may want a hearing check. Our [free hearing test in Northampton](/free-hearing-test-northampton) is available for adults aged 19 and over, and you can read [what to expect at your free hearing consultation](/blog/free-hearing-test-northampton-guide). See all of our [hearing care services](/hearing).",
   },
 
   book: {

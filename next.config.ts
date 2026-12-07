@@ -25,7 +25,6 @@ const retiredBlogPosts: Record<string, string> = {
   "nhs-vs-private-hearing-aids": "/hearing-aids-northampton",
   "spring-allergies-eyes-ears": "/blog",
   "nhs-eye-test-northampton-eligibility": "/nhs-eye-test-northampton",
-  "free-hearing-test-northampton-guide": "/free-hearing-test-northampton",
   "myopia-short-sightedness-northampton": "/myopia-management-northampton",
 };
 

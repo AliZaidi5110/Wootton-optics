@@ -10,6 +10,8 @@ type SchemaArticle = {
   dateModified: string;
   keywords: string[];
   faqs: { question: string; answer: string }[];
+  /** schema.org subject; defaults to the ear wax procedure */
+  schemaAbout?: Record<string, string>;
 };
 
 /** JSON-LD graph as supplied in the article documents (BlogPosting, BreadcrumbList, FAQPage). */
@@ -32,7 +34,10 @@ export function blogArticleSchema(article: SchemaArticle) {
         dateModified: article.dateModified,
         inLanguage: "en-GB",
         keywords: article.keywords.join(", "),
-        about: { "@type": "MedicalProcedure", name: "Ear wax removal (microsuction)" },
+        about: article.schemaAbout ?? {
+          "@type": "MedicalProcedure",
+          name: "Ear wax removal (microsuction)",
+        },
         author: organisation,
         publisher: organisation,
       },

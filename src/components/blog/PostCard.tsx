@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: BlogPost }) {
           alt={post.image.alt}
           fill
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          className={`object-cover transition-transform duration-500 group-hover:scale-105 ${post.image.position ?? ""}`}
         />
         <span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white shadow">
           {getCategoryLabel(post.category)}
